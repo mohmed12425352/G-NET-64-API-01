@@ -19,4 +19,9 @@
     <ProjectReference Include="..\UrbanCart.Infrastructure\UrbanCart.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="DataSeed\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>
