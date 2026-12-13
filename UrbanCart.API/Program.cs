@@ -1,12 +1,13 @@
 
 using Microsoft.Extensions.FileProviders;
+using UrbanCart.Domain.Contracts;
 using UrbanCart.Infrastructure;
 
 namespace UrbanCart.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,12 @@ namespace UrbanCart.API
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var seeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Catalog");
+                await seeder.SeedDataAsync();
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -40,7 +47,7 @@ namespace UrbanCart.API
 
             app.MapControllers();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }
