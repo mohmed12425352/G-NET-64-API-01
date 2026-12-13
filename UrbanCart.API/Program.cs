@@ -1,4 +1,5 @@
 
+using Microsoft.Extensions.FileProviders;
 using UrbanCart.Infrastructure;
 
 namespace UrbanCart.API
@@ -25,6 +26,12 @@ namespace UrbanCart.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath = "/Files"
+            });
 
             app.UseHttpsRedirection();
 
